@@ -1,0 +1,1254 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     48045,       1246]
+NotebookOptionsPosition[     43797,       1166]
+NotebookOutlinePosition[     44252,       1183]
+CellTagsIndexPosition[     44209,       1180]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[TextData[{
+ StyleBox["Lancashire harrier grouse \nModel 1, ",
+  FontWeight->"Bold"],
+ StyleBox["Logistic growth on one estate with no human management",
+  FontWeight->"Bold",
+  FontSlant->"Italic"],
+ "\nFinal 2026-12-01"
+}], "Chapter",ExpressionUUID->"4b30c23c-f98e-1a4c-adb7-4d3a5562a39f"],
+
+Cell["\<\
+
+This model describes simple logistic growth and predation on a single estate \
+without population control policies.\
+\>", "Subtitle",ExpressionUUID->"07b7083f-a77a-6045-8f04-9c38da3013e1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "dimensionless", " ", "model", " ", "from", " ", "equations", " ", "6", " ",
+     "and", " ", "8", " ", "in", " ", "the", " ", "report"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"f", " ", "=", " ", 
+    RowBox[{"Function", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"\[Alpha]", ",", " ", "m", ",", " ", "g", ",", " ", "h"}], 
+       "}"}], ",", "\n", "  ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"g", " ", 
+          RowBox[{"(", 
+           RowBox[{"1", " ", "-", " ", "g"}], ")"}]}], " ", "-", " ", 
+         RowBox[{"g", " ", "h"}]}], ",", "\n", "   ", 
+        RowBox[{"\[Alpha]", " ", "h", " ", 
+         RowBox[{"(", 
+          RowBox[{"g", " ", "-", " ", "m"}], ")"}]}]}], "}"}]}], "\n", 
+     "]"}]}], "\[IndentingNewLine]"}]}]], "Input",
+ CellLabel->"In[91]:=",ExpressionUUID->"bd22f73b-8f02-fe4a-87ff-79eb90f9d685"],
+
+Cell[BoxData[
+ RowBox[{"Function", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", ",", "m", ",", "g", ",", "h"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"g", " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", "g"}], ")"}]}], "-", 
+      RowBox[{"g", " ", "h"}]}], ",", 
+     RowBox[{"\[Alpha]", " ", "h", " ", 
+      RowBox[{"(", 
+       RowBox[{"g", "-", "m"}], ")"}]}]}], "}"}]}], "]"}]], "Output",
+ CellLabel->"Out[91]=",ExpressionUUID->"2f4417cf-168b-f940-aa6a-98e81635bbcc"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Function", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", ",", "m", ",", "g", ",", "h"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"g", " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", "g"}], ")"}]}], "-", 
+      RowBox[{"g", " ", "h"}]}], ",", 
+     RowBox[{"\[Alpha]", " ", "h", " ", 
+      RowBox[{"(", 
+       RowBox[{"g", "-", "m"}], ")"}]}]}], "}"}]}], "]"}]], "Input",
+ CellChangeTimes->{4.0051709973699913`*^9},
+ CellLabel->"In[92]:=",ExpressionUUID->"83a07e70-685a-544f-8179-1a5a3ada80c1"],
+
+Cell[BoxData[
+ RowBox[{"Function", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", ",", "m", ",", "g", ",", "h"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"g", " ", 
+       RowBox[{"(", 
+        RowBox[{"1", "-", "g"}], ")"}]}], "-", 
+      RowBox[{"g", " ", "h"}]}], ",", 
+     RowBox[{"\[Alpha]", " ", "h", " ", 
+      RowBox[{"(", 
+       RowBox[{"g", "-", "m"}], ")"}]}]}], "}"}]}], "]"}]], "Output",
+ CellLabel->"Out[92]=",ExpressionUUID->"2204fb18-e40f-7741-80c6-012392f1479e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"pulling", " ", "the", " ", "fixed", " ", "points"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Solve", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"\[Alpha]", ",", " ", "m", ",", " ", "g", ",", " ", "h"}], 
+        "]"}], " ", "==", " ", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "0"}], "}"}]}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"g", ",", " ", "h"}], "}"}]}], "]"}], " ", "//", " ", 
+    "FullSimplify"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.005163130407751*^9}, 4.005163201218916*^9},
+ CellLabel->"In[93]:=",ExpressionUUID->"4a56d072-f034-f34c-a181-38420e80d550"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"g", "\[Rule]", "1"}], ",", 
+     RowBox[{"h", "\[Rule]", "0"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"g", "\[Rule]", "m"}], ",", 
+     RowBox[{"h", "\[Rule]", 
+      RowBox[{"1", "-", "m"}]}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"g", "\[Rule]", "0"}], ",", 
+     RowBox[{"h", "\[Rule]", "0"}]}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[93]=",ExpressionUUID->"b6cc01ce-6e63-bc47-867c-1942d6587ba5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"finding", " ", "the", " ", "Jacobian"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"jac", " ", "=", " ", 
+    RowBox[{"Grad", "[", 
+     RowBox[{
+      RowBox[{"f", "[", 
+       RowBox[{"\[Alpha]", ",", " ", "m", ",", " ", "g", ",", " ", "h"}], 
+       "]"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"g", ",", " ", "h"}], "}"}]}], "]"}]}], 
+   "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.005163147487425*^9}, 4.005163202883135*^9},
+ CellLabel->"In[94]:=",ExpressionUUID->"8c30a076-7b8a-6440-890d-9cf95ac780e5"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"1", "-", 
+      RowBox[{"2", " ", "g"}], "-", "h"}], ",", 
+     RowBox[{"-", "g"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"h", " ", "\[Alpha]"}], ",", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"g", "-", "m"}], ")"}], " ", "\[Alpha]"}]}], "}"}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[94]=",ExpressionUUID->"c0f50f53-373e-704b-9271-a7874ce2316c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Jacobian", " ", "and", " ", "eigenvalues", " ", "for", " ", "0", " ", 
+    "0"}], " ", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"jac", " ", "/.", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "->", " ", "0"}], ",", " ", 
+       RowBox[{"h", " ", "->", " ", "0"}]}], "}"}]}], " ", "//", " ", 
+    "FullSimplify"}], "\n", 
+   RowBox[{"Eigenvalues", "[", "%", "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.0051631489290943`*^9}, 4.0051632063691387`*^9},
+ CellLabel->"In[95]:=",ExpressionUUID->"c4ef7000-8733-394d-9eb8-a24fb8b26a61"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", 
+     RowBox[{
+      RowBox[{"-", "m"}], " ", "\[Alpha]"}]}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[95]=",ExpressionUUID->"17fbf282-f64b-d043-800b-3763bde9b924"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", 
+   RowBox[{
+    RowBox[{"-", "m"}], " ", "\[Alpha]"}]}], "}"}]], "Output",
+ CellLabel->"Out[96]=",ExpressionUUID->"21c79713-6ca5-df4c-aa34-acb39a6d7a3f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "Jacobian", " ", "and", " ", "eigenvalues", " ", "for", " ", "1", " ", 
+    "0"}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"jac", " ", "/.", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "->", " ", "1"}], ",", " ", 
+       RowBox[{"h", " ", "->", " ", "0"}]}], "}"}]}], " ", "//", " ", 
+    "FullSimplify"}], "\n", 
+   RowBox[{"Eigenvalues", "[", "%", "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.005163149983158*^9}, 4.005163209296362*^9},
+ CellLabel->"In[97]:=",ExpressionUUID->"b1a986da-8d16-8947-80d3-53934852c2de"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "1"}], ",", 
+     RowBox[{"-", "1"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", 
+     RowBox[{"\[Alpha]", "-", 
+      RowBox[{"m", " ", "\[Alpha]"}]}]}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[97]=",ExpressionUUID->"ccd57d4f-e630-7742-bc95-f2b54e1cfd99"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "1"}], ",", 
+   RowBox[{"\[Alpha]", "-", 
+    RowBox[{"m", " ", "\[Alpha]"}]}]}], "}"}]], "Output",
+ CellLabel->"Out[98]=",ExpressionUUID->"115ba1a0-de8c-f949-a344-df3c6e8aced8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"Jacobian", " ", "and", " ", "eigenvalues", " ", "for", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"m", " ", "1"}], "-", "m"}], "}"}]}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"jac", " ", "/.", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"g", " ", "->", " ", "m"}], ",", " ", 
+       RowBox[{"h", " ", "->", " ", 
+        RowBox[{"1", " ", "-", " ", "m"}]}]}], "}"}]}], " ", "//", " ", 
+    "FullSimplify"}], "\n", 
+   RowBox[{"Eigenvalues", "[", "%", "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.0051631508607063`*^9}, 4.0051632117713223`*^9},
+ CellLabel->"In[99]:=",ExpressionUUID->"d0225158-bc6d-6847-9170-411955f7e13d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "m"}], ",", 
+     RowBox[{"-", "m"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"\[Alpha]", "-", 
+      RowBox[{"m", " ", "\[Alpha]"}]}], ",", "0"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[99]=",ExpressionUUID->"a20f1375-2b12-9341-97ec-7f5a150c9109"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    FractionBox["1", "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "m"}], "-", 
+      RowBox[{
+       SqrtBox["m"], " ", 
+       SqrtBox[
+        RowBox[{"m", "-", 
+         RowBox[{"4", " ", "\[Alpha]"}], "+", 
+         RowBox[{"4", " ", "m", " ", "\[Alpha]"}]}]]}]}], ")"}]}], ",", 
+   RowBox[{
+    FractionBox["1", "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "m"}], "+", 
+      RowBox[{
+       SqrtBox["m"], " ", 
+       SqrtBox[
+        RowBox[{"m", "-", 
+         RowBox[{"4", " ", "\[Alpha]"}], "+", 
+         RowBox[{"4", " ", "m", " ", "\[Alpha]"}]}]]}]}], ")"}]}]}], 
+  "}"}]], "Output",
+ CellLabel->
+  "Out[100]=",ExpressionUUID->"a5f1159d-c27d-224e-8fdb-e607d3170159"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{"when", " ", "discriminant"}], " ", "=", " ", "0"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Solve", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"m", "^", "2"}], " ", "-", " ", 
+       RowBox[{"4", " ", "\[Alpha]", " ", "m", " ", 
+        RowBox[{"(", 
+         RowBox[{"1", " ", "-", " ", "m"}], ")"}]}]}], " ", "==", " ", "0"}], 
+     ",", " ", "\[Alpha]"}], "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.005162561771534*^9, 4.0051625733580055`*^9}, {
+   4.0051627074842796`*^9, 4.0051627472444305`*^9}, {4.005162807972559*^9, 
+   4.005162978755764*^9}, {4.0051630139255753`*^9, 4.005163018850857*^9}, {
+   4.005163124911865*^9, 4.005163152033787*^9}, 4.0051632142688503`*^9, {
+   4.0051637820338917`*^9, 4.005163782595875*^9}},
+ CellLabel->
+  "In[101]:=",ExpressionUUID->"ef709293-1c98-eb4b-9a52-5afb36bdfd50"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ CellLabel->
+  "Out[101]=",ExpressionUUID->"7f71681d-5cba-2845-8f7d-4ab40825b613"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", "\[Rule]", 
+     RowBox[{"-", 
+      FractionBox["m", 
+       RowBox[{"4", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{4.0051637851350307`*^9, 4.005163786597994*^9}},
+ CellLabel->
+  "In[102]:=",ExpressionUUID->"9980c817-0657-3740-8623-95dad3c978df"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ CellLabel->
+  "Out[102]=",ExpressionUUID->"726bb9db-1da5-0942-aab2-24aeef1e4ce4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"{", 
+   RowBox[{"{", 
+    RowBox[{"\[Alpha]", "\[Rule]", 
+     RowBox[{"-", 
+      FractionBox["m", 
+       RowBox[{"4", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}], 
+  "\[IndentingNewLine]"}]], "Input",
+ CellChangeTimes->{{4.0051638741300163`*^9, 4.0051638783602867`*^9}, 
+   4.005163939179159*^9},
+ CellLabel->
+  "In[103]:=",ExpressionUUID->"cace972b-21eb-9241-85e8-37ff1b29ec3f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellLabel->
+  "Out[103]=",ExpressionUUID->"d96d2d0c-f2cd-8646-9571-62b875d81a3f"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellLabel->"Out[48]=",ExpressionUUID->"13cfb378-bc46-6a48-a4d2-0e40d2e078e8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellLabel->"Out[30]=",ExpressionUUID->"f89aa78e-4b92-8f46-a881-edd03d0c9617"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"\[Alpha]", "\[Rule]", 
+    RowBox[{"-", 
+     FractionBox["m", 
+      RowBox[{"4", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"-", "1"}], "+", "m"}], ")"}]}]]}]}], "}"}], "}"}]], "Output",
+ GeneratedCell->False,
+ CellAutoOverwrite->
+  False,ExpressionUUID->"7340d918-978c-ea44-bf69-0584e8292a00"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[StyleBox["Adjustable phase diagram of the estate .",
+ FontWeight->"Bold"]], "Chapter",ExpressionUUID->"2eff1fe6-d6c5-3646-bfb4-\
+255213b4e4cd"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+   "borrowing", " ", "the", " ", "point", " ", "colouring", " ", "helper", " ",
+     "from", " ", "the", " ", "examples"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"white", " ", "dot"}], "=", "unstable"}], ",", 
+    RowBox[{
+     RowBox[{"black", " ", "dot"}], "=", "stable"}]}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"whiteDot", "=", 
+     RowBox[{"coords", "\[Function]", 
+      RowBox[{"{", 
+       RowBox[{"Black", ",", 
+        RowBox[{"PointSize", "[", "0.025", "]"}], ",", 
+        RowBox[{"Point", "[", "coords", "]"}], ",", "White", ",", 
+        RowBox[{"PointSize", "[", "0.018", "]"}], ",", 
+        RowBox[{"Point", "[", "coords", "]"}]}], "}"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"blackDot", "=", 
+     RowBox[{"coords", "\[Function]", 
+      RowBox[{"{", 
+       RowBox[{"Black", ",", 
+        RowBox[{"PointSize", "[", "0.025", "]"}], ",", 
+        RowBox[{"Point", "[", "coords", "]"}]}], "}"}]}]}], 
+    ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.0051638741300163`*^9, 4.005163882815529*^9}, {
+  4.0051639419934635`*^9, 4.005163950543316*^9}, {4.0051639874895096`*^9, 
+  4.005164006793726*^9}},
+ CellLabel->
+  "In[104]:=",ExpressionUUID->"609867ce-5590-ab4e-93aa-4fe5f0c7feef"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"crate", " ", "the", " ", "phase", " ", "diagram"}], " ", "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Manipulate", "[", "\n", " ", 
+    RowBox[{
+     RowBox[{"StreamPlot", "[", 
+      RowBox[{
+       RowBox[{"f", "[", 
+        RowBox[{"\[Alpha]", ",", " ", "m", ",", " ", "g", ",", " ", "h"}], 
+        "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"g", ",", " ", 
+         RowBox[{"-", "0.5"}], ",", " ", "2"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"h", ",", " ", 
+         RowBox[{"-", "0.5"}], ",", " ", "2"}], "}"}], ",", "\n", "  ", 
+       RowBox[{"FrameLabel", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{"\"\<grouse\>\"", ",", " ", "\"\<harriers\>\""}], "}"}]}], ",",
+        "\[IndentingNewLine]", 
+       RowBox[{"(*", " ", 
+        RowBox[{
+        "showing", " ", "the", " ", "critical", " ", "alpha", " ", "value"}], 
+        " ", "*)"}], "\[IndentingNewLine]", 
+       RowBox[{"PlotLabel", "->", 
+        RowBox[{"If", "[", 
+         RowBox[{
+          RowBox[{"m", "<", "1"}], ",", 
+          RowBox[{"Row", "[", 
+           RowBox[{"{", 
+            
+            RowBox[{"\"\<\[Alpha] critical (critical harrier breeding speed) \
+= \>\"", ",", 
+             RowBox[{"NumberForm", "[", 
+              RowBox[{
+               RowBox[{"m", "/", 
+                RowBox[{"(", 
+                 RowBox[{"4", " ", 
+                  RowBox[{"(", 
+                   RowBox[{"1", "-", "m"}], ")"}]}], ")"}]}], ",", "3"}], 
+              "]"}], ",", 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{"\[Alpha]", ">", 
+                RowBox[{"m", "/", 
+                 RowBox[{"(", 
+                  RowBox[{"4", " ", 
+                   RowBox[{"(", 
+                    RowBox[{"1", "-", "m"}], ")"}]}], ")"}]}]}], 
+               ",", "\"\<  (spiral)\>\"", ",", "\"\<  (node)\>\""}], "]"}]}], 
+            "}"}], "]"}], ",", "\"\<m \[GreaterEqual] 1: none\>\""}], "]"}]}],
+        ",", "\n", 
+       RowBox[{"Epilog", "->", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"whiteDot", "[", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0"}], "}"}], "]"}], ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"m", ">", "1"}], ",", 
+            RowBox[{"blackDot", "[", 
+             RowBox[{"{", 
+              RowBox[{"1", ",", "0"}], "}"}], "]"}], ",", 
+            RowBox[{"whiteDot", "[", 
+             RowBox[{"{", 
+              RowBox[{"1", ",", "0"}], "}"}], "]"}]}], "]"}], ",", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"m", "<", "1"}], ",", 
+            RowBox[{"blackDot", "[", 
+             RowBox[{"{", 
+              RowBox[{"m", ",", 
+               RowBox[{"1", "-", "m"}]}], "}"}], "]"}], ",", 
+            RowBox[{"whiteDot", "[", 
+             RowBox[{"{", 
+              RowBox[{"m", ",", 
+               RowBox[{"1", "-", "m"}]}], "}"}], "]"}]}], "]"}]}], "}"}]}], ",",
+        "\n", "  ", 
+       RowBox[{"GridLines", " ", "->", " ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", "0", "}"}], ",", " ", 
+          RowBox[{"{", "0", "}"}]}], "}"}]}], ",", "\n", "  ", 
+       RowBox[{"GridLinesStyle", " ", "->", " ", 
+        RowBox[{"Directive", "[", 
+         RowBox[{"{", 
+          RowBox[{"Thick", ",", " ", "Black"}], "}"}], "]"}]}]}], "\n", " ", 
+      "]"}], ",", "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "\[Alpha]", ",", " ", "1", ",", 
+         " ", "\"\<\[Alpha], harrier breeding speed\>\""}], "}"}], ",", " ", 
+       "0", ",", " ", "5", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",",
+      "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "m", ",", " ", "0.5", ",", " ", "\"\<m, harrier inefficiency\>\""}], 
+        "}"}], ",", " ", "0", ",", " ", "2", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}]}], 
+    "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellLabel->
+  "In[106]:=",ExpressionUUID->"d7fefcf0-c88e-2948-b37c-3592e569ac0a"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`m$$ = 0.5, $CellContext`\[Alpha]$$ = 1, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`\[Alpha]$$], 1, "\[Alpha], harrier breeding speed"}, 
+      0, 5, ControlType -> Manipulator}, {{
+       Hold[$CellContext`m$$], 0.5, "m, harrier inefficiency"}, 0, 2, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    324., {161.38898932989687`, 166.54772942010314`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`m$$ = 0.5, $CellContext`\[Alpha]$$ = 1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> StreamPlot[
+        $CellContext`f[$CellContext`\[Alpha]$$, $CellContext`m$$, \
+$CellContext`g, $CellContext`h], {$CellContext`g, -0.5, 
+         2}, {$CellContext`h, -0.5, 2}, FrameLabel -> {"grouse", "harriers"}, 
+        PlotLabel -> If[$CellContext`m$$ < 1, 
+          Row[{"\[Alpha] critical (critical harrier breeding speed) = ", 
+            NumberForm[$CellContext`m$$/(4 (1 - $CellContext`m$$)), 3], 
+            
+            If[$CellContext`\[Alpha]$$ > $CellContext`m$$/(
+              4 (1 - $CellContext`m$$)), "  (spiral)", "  (node)"]}], 
+          "m \[GreaterEqual] 1: none"], Epilog -> {
+          $CellContext`whiteDot[{0, 0}], 
+          If[$CellContext`m$$ > 1, 
+           $CellContext`blackDot[{1, 0}], 
+           $CellContext`whiteDot[{1, 0}]], 
+          If[$CellContext`m$$ < 1, 
+           $CellContext`blackDot[{$CellContext`m$$, 1 - $CellContext`m$$}], 
+           $CellContext`whiteDot[{$CellContext`m$$, 1 - $CellContext`m$$}]]}, 
+        GridLines -> {{0}, {0}}, GridLinesStyle -> Directive[{Thick, Black}]],
+       "Specifications" :> {{{$CellContext`\[Alpha]$$, 1, 
+          "\[Alpha], harrier breeding speed"}, 0, 5, Appearance -> 
+         "Labeled"}, {{$CellContext`m$$, 0.5, "m, harrier inefficiency"}, 0, 
+         2, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{362.49, {212.45874518927187`, 217.61748527947813`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellLabel->
+  "Out[106]=",ExpressionUUID->"fe132024-fae8-364f-947f-b83d3d94dc69"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[StyleBox["Adjustable phase and time series diagram of the \
+estate .",
+ FontWeight->"Bold"]], "Chapter",ExpressionUUID->"82cb2a39-569a-dd46-855f-\
+3be931d6171c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{"animated", " ", "phase", " ", "diagram"}], " ", "*)"}], "\n", 
+  RowBox[{
+   RowBox[{"Manipulate", "[", "\n", " ", 
+    RowBox[{
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"sol", ",", "testab"}], "}"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{
+        "lower", " ", "bound", " ", "on", " ", "recovery", " ", "time"}], 
+        "*)"}], "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"trec", "=", 
+         RowBox[{"If", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"m", "<", "1"}], "&&", 
+            RowBox[{"h0", "<", 
+             RowBox[{"1", "-", "m"}]}]}], ",", 
+           RowBox[{
+            RowBox[{"Log", "[", 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{"1", "-", "m"}], ")"}], "/", "h0"}], "]"}], "/", 
+            RowBox[{"(", 
+             RowBox[{"\[Alpha]", " ", 
+              RowBox[{"(", 
+               RowBox[{"1", "-", "m"}], ")"}]}], ")"}]}], ",", "None"}], 
+          "]"}]}], ";", "\n", "  ", 
+        RowBox[{"sol", " ", "=", " ", 
+         RowBox[{"NDSolve", "[", 
+          RowBox[{
+           RowBox[{"{", "\n", "     ", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{"gs", "'"}], "[", "t", "]"}], " ", "==", " ", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"gs", "[", "t", "]"}], " ", 
+                RowBox[{"(", 
+                 RowBox[{"1", " ", "-", " ", 
+                  RowBox[{"gs", "[", "t", "]"}]}], ")"}]}], " ", "-", " ", 
+               RowBox[{
+                RowBox[{"gs", "[", "t", "]"}], " ", 
+                RowBox[{"hs", "[", "t", "]"}]}]}]}], ",", "\n", "     ", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"hs", "'"}], "[", "t", "]"}], " ", "==", " ", 
+              RowBox[{"\[Alpha]", " ", 
+               RowBox[{"hs", "[", "t", "]"}], " ", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"gs", "[", "t", "]"}], " ", "-", " ", "m"}], 
+                ")"}]}]}], ",", "\n", "     ", 
+             RowBox[{
+              RowBox[{"gs", "[", "0", "]"}], " ", "==", " ", "g0"}], ",", " ", 
+             RowBox[{
+              RowBox[{"hs", "[", "0", "]"}], " ", "==", " ", "h0"}]}], "}"}], 
+           ",", "\n", "    ", 
+           RowBox[{"{", 
+            RowBox[{"gs", ",", " ", "hs"}], "}"}], ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"t", ",", " ", "0", ",", " ", "60"}], "}"}]}], "]"}]}], ";",
+         "\n", "  ", 
+        RowBox[{"Row", "[", 
+         RowBox[{"{", "\n", "    ", 
+          RowBox[{
+           RowBox[{"Show", "[", "\n", "     ", 
+            RowBox[{
+             RowBox[{"StreamPlot", "[", 
+              RowBox[{
+               RowBox[{"f", "[", 
+                RowBox[{
+                "\[Alpha]", ",", " ", "m", ",", " ", "g", ",", " ", "h"}], 
+                "]"}], ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"g", ",", " ", "0", ",", " ", "1.5"}], "}"}], ",", 
+               " ", 
+               RowBox[{"{", 
+                RowBox[{"h", ",", " ", "0", ",", " ", "1.5"}], "}"}], ",", 
+               "\n", "      ", 
+               RowBox[{"FrameLabel", " ", "->", " ", 
+                RowBox[{"{", 
+                 RowBox[{"\"\<grouse\>\"", ",", " ", "\"\<harriers\>\""}], 
+                 "}"}]}]}], "]"}], ",", "\n", "     ", 
+             RowBox[{"ParametricPlot", "[", 
+              RowBox[{
+               RowBox[{"Evaluate", "[", 
+                RowBox[{
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"gs", "[", "t", "]"}], ",", " ", 
+                   RowBox[{"hs", "[", "t", "]"}]}], "}"}], " ", "/.", " ", 
+                 "sol"}], "]"}], ",", " ", 
+               RowBox[{"{", 
+                RowBox[{"t", ",", " ", "0", ",", " ", "T"}], "}"}], ",", "\n",
+                "      ", 
+               RowBox[{"PlotStyle", " ", "->", " ", "Black"}]}], "]"}], ",", 
+             "\[IndentingNewLine]", 
+             RowBox[{"PlotLabel", "->", 
+              RowBox[{"If", "[", 
+               RowBox[{
+                RowBox[{"m", "<", "1"}], ",", 
+                RowBox[{"Row", "[", 
+                 RowBox[{"{", 
+                  
+                  RowBox[{"\"\<\[Alpha] critical (critical harrier breeding \
+speed) = \>\"", ",", 
+                   RowBox[{"NumberForm", "[", 
+                    RowBox[{
+                    RowBox[{"m", "/", 
+                    RowBox[{"(", 
+                    RowBox[{"4", " ", 
+                    RowBox[{"(", 
+                    RowBox[{"1", "-", "m"}], ")"}]}], ")"}]}], ",", "3"}], 
+                    "]"}], ",", 
+                   RowBox[{"If", "[", 
+                    RowBox[{
+                    RowBox[{"\[Alpha]", ">", 
+                    RowBox[{"m", "/", 
+                    RowBox[{"(", 
+                    RowBox[{"4", " ", 
+                    RowBox[{"(", 
+                    RowBox[{"1", "-", "m"}], ")"}]}], ")"}]}]}], 
+                    ",", "\"\<  (spiral)\>\"", ",", "\"\<  (node)\>\""}], 
+                    "]"}]}], "}"}], "]"}], 
+                ",", "\"\<m \[GreaterEqual] 1: none\>\""}], "]"}]}], ",", 
+             "\n", "     ", 
+             RowBox[{"(*", " ", 
+              RowBox[{
+              "point", " ", "colouring", " ", "where", " ", "red", " ", "is", 
+               " ", "curret", " ", "position", " ", "in", " ", "animation"}], 
+              " ", "*)"}], "\[IndentingNewLine]", 
+             RowBox[{"Epilog", "->", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"whiteDot", "[", 
+                 RowBox[{"{", 
+                  RowBox[{"0", ",", "0"}], "}"}], "]"}], ",", 
+                RowBox[{"If", "[", 
+                 RowBox[{
+                  RowBox[{"m", ">", "1"}], ",", 
+                  RowBox[{"blackDot", "[", 
+                   RowBox[{"{", 
+                    RowBox[{"1", ",", "0"}], "}"}], "]"}], ",", 
+                  RowBox[{"whiteDot", "[", 
+                   RowBox[{"{", 
+                    RowBox[{"1", ",", "0"}], "}"}], "]"}]}], "]"}], ",", 
+                RowBox[{"If", "[", 
+                 RowBox[{
+                  RowBox[{"m", "<", "1"}], ",", 
+                  RowBox[{"blackDot", "[", 
+                   RowBox[{"{", 
+                    RowBox[{"m", ",", 
+                    RowBox[{"1", "-", "m"}]}], "}"}], "]"}], ",", 
+                  RowBox[{"whiteDot", "[", 
+                   RowBox[{"{", 
+                    RowBox[{"m", ",", 
+                    RowBox[{"1", "-", "m"}]}], "}"}], "]"}]}], "]"}], ",", 
+                "Red", ",", 
+                RowBox[{"PointSize", "[", "0.02", "]"}], ",", 
+                RowBox[{"Point", "[", 
+                 RowBox[{"First", "[", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"gs", "[", "T", "]"}], ",", 
+                    RowBox[{"hs", "[", "T", "]"}]}], "}"}], "/.", " ", 
+                   "sol"}], "]"}], "]"}]}], "}"}]}], ",", 
+             "\[IndentingNewLine]", 
+             RowBox[{"PlotRange", "->", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{"0", ",", "1.5"}], "}"}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"0", ",", "1.5"}], "}"}]}], "}"}]}], ",", 
+             RowBox[{"ImageSize", "->", "500"}]}], "\n", "    ", "]"}], ",", 
+           "\n", "    ", 
+           RowBox[{"Plot", "[", 
+            RowBox[{
+             RowBox[{"Evaluate", "[", 
+              RowBox[{
+               RowBox[{"{", 
+                RowBox[{
+                 RowBox[{"gs", "[", "t", "]"}], ",", " ", 
+                 RowBox[{"hs", "[", "t", "]"}]}], "}"}], " ", "/.", " ", 
+               "sol"}], "]"}], ",", " ", 
+             RowBox[{"{", 
+              RowBox[{"t", ",", " ", "0", ",", " ", "T"}], "}"}], ",", "\n", 
+             "     ", 
+             RowBox[{"PlotRange", " ", "->", " ", 
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{"0", ",", " ", "60"}], "}"}], ",", " ", 
+                RowBox[{"{", 
+                 RowBox[{"0", ",", " ", "1.5"}], "}"}]}], "}"}]}], ",", "\n", 
+             "     ", 
+             RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "     ", 
+             RowBox[{"FrameLabel", " ", "->", " ", 
+              RowBox[{"{", 
+               RowBox[{"\"\<\[Tau]\>\"", ",", " ", "\"\<population\>\""}], 
+               "}"}]}], ",", "\[IndentingNewLine]", 
+             RowBox[{"(*", 
+              RowBox[{
+              "lower", " ", "bound", " ", "on", " ", "recovery", " ", 
+               "time"}], "*)"}], "\[IndentingNewLine]", 
+             RowBox[{"Epilog", "->", 
+              RowBox[{"If", "[", 
+               RowBox[{
+                RowBox[{"trec", "===", "None"}], ",", 
+                RowBox[{"{", "}"}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"Dashed", ",", "Gray", ",", 
+                  RowBox[{"Line", "[", 
+                   RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"{", 
+                    RowBox[{"trec", ",", "0"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"trec", ",", "1.5"}], "}"}]}], "}"}], "]"}], ",", 
+                  "Black", ",", 
+                  RowBox[{"Text", "[", 
+                   RowBox[{
+                    
+                    RowBox[{"\"\<\[Tau] recovery lower bound \[TildeTilde] \>\
+\"", "<>", 
+                    RowBox[{"ToString", "[", 
+                    RowBox[{"NumberForm", "[", 
+                    RowBox[{"trec", ",", "3"}], "]"}], "]"}]}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{"trec", ",", "1.4"}], "}"}], ",", 
+                    RowBox[{"{", 
+                    RowBox[{
+                    RowBox[{"-", "1.1"}], ",", "0"}], "}"}]}], "]"}]}], 
+                 "}"}]}], "]"}]}], ",", "\n", "     ", 
+             RowBox[{"PlotLegends", " ", "->", " ", 
+              RowBox[{"{", 
+               RowBox[{"\"\<grouse\>\"", ",", " ", "\"\<harriers\>\""}], 
+               "}"}]}], ",", 
+             RowBox[{"ImageSize", "->", "500"}]}], "]"}]}], "\n", "  ", "}"}],
+          "]"}]}]}], "\n", " ", "]"}], ",", "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"T", ",", " ", "0.01", ",", " ", "\"\<\[Tau]\>\""}], "}"}], ",",
+        " ", "0.01", ",", " ", "60", ",", " ", 
+       RowBox[{"ControlType", " ", "->", " ", "Animator"}], ",", "\n", "  ", 
+       RowBox[{"AnimationRunning", " ", "->", " ", "False"}], ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",",
+      "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "\[Alpha]", ",", " ", "2", ",", 
+         " ", "\"\<\[Alpha], harrier breeding speed\>\""}], "}"}], ",", " ", 
+       "0", ",", " ", "5", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",",
+      "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "m", ",", " ", "0.5", ",", " ", "\"\<m, harrier inefficiency\>\""}], 
+        "}"}], ",", " ", "0", ",", " ", "1.5", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",",
+      "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "g0", ",", " ", "0.9", ",", " ", "\"\<initial grouse g(0)\>\""}], 
+        "}"}], ",", " ", "0", ",", " ", "1.5", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}], ",",
+      "\n", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "h0", ",", " ", "0.1", ",", " ", "\"\<initial harriers h(0)\>\""}], 
+        "}"}], ",", " ", "0", ",", " ", "1.5", ",", " ", 
+       RowBox[{"Appearance", " ", "->", " ", "\"\<Labeled\>\""}]}], "}"}]}], 
+    "\[IndentingNewLine]", "]"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellLabel->
+  "In[107]:=",ExpressionUUID->"00a53c00-5e4b-d849-81e8-f8c237140f31"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`g0$$ = 0.9, $CellContext`h0$$ = 
+    0.1, $CellContext`m$$ = 0.5, $CellContext`T$$ = 
+    0.01, $CellContext`\[Alpha]$$ = 2, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"untitled\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`T$$], 0.01, "\[Tau]"}, 0.01, 60, ControlType -> 
+      Animator}, {{
+       Hold[$CellContext`\[Alpha]$$], 2, "\[Alpha], harrier breeding speed"}, 
+      0, 5, ControlType -> Manipulator}, {{
+       Hold[$CellContext`m$$], 0.5, "m, harrier inefficiency"}, 0, 1.5, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`g0$$], 0.9, "initial grouse g(0)"}, 0, 1.5, 
+      ControlType -> Manipulator}, {{
+       Hold[$CellContext`h0$$], 0.1, "initial harriers h(0)"}, 0, 1.5, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    977.1888858195713, {227.2251709705219, 232.38391106072817`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`g0$$ = 0.9, $CellContext`h0$$ = 
+        0.1, $CellContext`m$$ = 0.5, $CellContext`T$$ = 
+        0.01, $CellContext`\[Alpha]$$ = 2}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`sol$, $CellContext`testab$}, $CellContext`trec = If[
+           
+           And[$CellContext`m$$ < 1, $CellContext`h0$$ < 
+            1 - $CellContext`m$$], 
+           Log[(1 - $CellContext`m$$)/$CellContext`h0$$]/($CellContext`\
+\[Alpha]$$ (1 - $CellContext`m$$)), None]; $CellContext`sol$ = 
+         NDSolve[{
+           Derivative[
+             1][$CellContext`gs][$CellContext`t] == \
+$CellContext`gs[$CellContext`t] (
+               1 - $CellContext`gs[$CellContext`t]) - \
+$CellContext`gs[$CellContext`t] $CellContext`hs[$CellContext`t], 
+            Derivative[
+             1][$CellContext`hs][$CellContext`t] == $CellContext`\[Alpha]$$ \
+$CellContext`hs[$CellContext`t] ($CellContext`gs[$CellContext`t] - \
+$CellContext`m$$), $CellContext`gs[0] == $CellContext`g0$$, $CellContext`hs[
+             0] == $CellContext`h0$$}, {$CellContext`gs, $CellContext`hs}, \
+{$CellContext`t, 0, 60}]; Row[{
+           Show[
+            StreamPlot[
+             $CellContext`f[$CellContext`\[Alpha]$$, $CellContext`m$$, \
+$CellContext`g, $CellContext`h], {$CellContext`g, 0, 1.5}, {$CellContext`h, 0,
+               1.5}, FrameLabel -> {"grouse", "harriers"}], 
+            ParametricPlot[
+             Evaluate[
+              ReplaceAll[{
+                $CellContext`gs[$CellContext`t], 
+                $CellContext`hs[$CellContext`t]}, $CellContext`sol$]], \
+{$CellContext`t, 0, $CellContext`T$$}, PlotStyle -> Black], PlotLabel -> 
+            If[$CellContext`m$$ < 1, 
+              Row[{"\[Alpha] critical (critical harrier breeding speed) = ", 
+                NumberForm[$CellContext`m$$/(4 (1 - $CellContext`m$$)), 3], 
+                
+                If[$CellContext`\[Alpha]$$ > $CellContext`m$$/(
+                  4 (1 - $CellContext`m$$)), "  (spiral)", "  (node)"]}], 
+              "m \[GreaterEqual] 1: none"], Epilog -> {
+              $CellContext`whiteDot[{0, 0}], 
+              If[$CellContext`m$$ > 1, 
+               $CellContext`blackDot[{1, 0}], 
+               $CellContext`whiteDot[{1, 0}]], 
+              If[$CellContext`m$$ < 1, 
+               $CellContext`blackDot[{$CellContext`m$$, 
+                 1 - $CellContext`m$$}], 
+               $CellContext`whiteDot[{$CellContext`m$$, 
+                 1 - $CellContext`m$$}]], Red, 
+              PointSize[0.02], 
+              Point[
+               First[
+                ReplaceAll[{
+                  $CellContext`gs[$CellContext`T$$], 
+                  $CellContext`hs[$CellContext`T$$]}, $CellContext`sol$]]]}, 
+            PlotRange -> {{0, 1.5}, {0, 1.5}}, ImageSize -> 500], 
+           Plot[
+            Evaluate[
+             ReplaceAll[{
+               $CellContext`gs[$CellContext`t], 
+               $CellContext`hs[$CellContext`t]}, $CellContext`sol$]], \
+{$CellContext`t, 0, $CellContext`T$$}, PlotRange -> {{0, 60}, {0, 1.5}}, 
+            Frame -> True, FrameLabel -> {"\[Tau]", "population"}, Epilog -> 
+            If[$CellContext`trec === None, {}, {Dashed, Gray, 
+               Line[{{$CellContext`trec, 0}, {$CellContext`trec, 1.5}}], 
+               Black, 
+               Text["\[Tau] recovery lower bound \[TildeTilde] " <> ToString[
+                  NumberForm[$CellContext`trec, 3]], {$CellContext`trec, 
+                 1.4}, {-1.1, 0}]}], PlotLegends -> {"grouse", "harriers"}, 
+            ImageSize -> 500]}]], 
+      "Specifications" :> {{{$CellContext`T$$, 0.01, "\[Tau]"}, 0.01, 60, 
+         ControlType -> Animator, AnimationRunning -> False, Appearance -> 
+         "Labeled"}, {{$CellContext`\[Alpha]$$, 2, 
+          "\[Alpha], harrier breeding speed"}, 0, 5, Appearance -> 
+         "Labeled"}, {{$CellContext`m$$, 0.5, "m, harrier inefficiency"}, 0, 
+         1.5, Appearance -> 
+         "Labeled"}, {{$CellContext`g0$$, 0.9, "initial grouse g(0)"}, 0, 1.5,
+          Appearance -> 
+         "Labeled"}, {{$CellContext`h0$$, 0.1, "initial harriers h(0)"}, 0, 
+         1.5, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      1015.6788858195713`, {315.55492682989694`, 320.7136669201032}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellLabel->
+  "Out[107]=",ExpressionUUID->"500d599e-775d-6545-a0a2-f1dabbe4ea73"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[TextData[StyleBox["",
+ FontWeight->"Bold"]], "Subtitle",ExpressionUUID->"fd07b182-72e9-5847-95e3-fbaa45465a8c"]
+},
+WindowSize->{1635.4285714285713`, 852.8571428571428},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+Magnification:>0.9 Inherited,
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"2b5fa23c-3f3e-b94d-b990-42a558bc7022"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 295, 7, 145, "Chapter",ExpressionUUID->"4b30c23c-f98e-1a4c-adb7-4d3a5562a39f"],
+Cell[874, 31, 199, 4, 75, "Subtitle",ExpressionUUID->"07b7083f-a77a-6045-8f04-9c38da3013e1"],
+Cell[CellGroupData[{
+Cell[1098, 39, 943, 25, 111, "Input",ExpressionUUID->"bd22f73b-8f02-fe4a-87ff-79eb90f9d685"],
+Cell[2044, 66, 524, 15, 28, "Output",ExpressionUUID->"2f4417cf-168b-f940-aa6a-98e81635bbcc"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2605, 86, 567, 16, 25, "Input",ExpressionUUID->"83a07e70-685a-544f-8179-1a5a3ada80c1"],
+Cell[3175, 104, 524, 15, 28, "Output",ExpressionUUID->"2204fb18-e40f-7741-80c6-012392f1479e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3736, 124, 962, 22, 59, "Input",ExpressionUUID->"4a56d072-f034-f34c-a181-38420e80d550"],
+Cell[4701, 148, 528, 16, 28, "Output",ExpressionUUID->"b6cc01ce-6e63-bc47-867c-1942d6587ba5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5266, 169, 835, 19, 59, "Input",ExpressionUUID->"8c30a076-7b8a-6440-890d-9cf95ac780e5"],
+Cell[6104, 190, 458, 15, 28, "Output",ExpressionUUID->"c0f50f53-373e-704b-9271-a7874ce2316c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6599, 210, 882, 19, 76, "Input",ExpressionUUID->"c4ef7000-8733-394d-9eb8-a24fb8b26a61"],
+Cell[7484, 231, 305, 9, 28, "Output",ExpressionUUID->"17fbf282-f64b-d043-800b-3763bde9b924"],
+Cell[7792, 242, 203, 5, 28, "Output",ExpressionUUID->"21c79713-6ca5-df4c-aa34-acb39a6d7a3f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8032, 252, 861, 19, 76, "Input",ExpressionUUID->"b1a986da-8d16-8947-80d3-53934852c2de"],
+Cell[8896, 273, 359, 11, 28, "Output",ExpressionUUID->"ccd57d4f-e630-7742-bc95-f2b54e1cfd99"],
+Cell[9258, 286, 234, 6, 28, "Output",ExpressionUUID->"115ba1a0-de8c-f949-a344-df3c6e8aced8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[9529, 297, 983, 22, 76, "Input",ExpressionUUID->"d0225158-bc6d-6847-9170-411955f7e13d"],
+Cell[10515, 321, 359, 11, 28, "Output",ExpressionUUID->"a20f1375-2b12-9341-97ec-7f5a150c9109"],
+Cell[10877, 334, 767, 27, 42, "Output",ExpressionUUID->"a5f1159d-c27d-224e-8fdb-e607d3170159"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11681, 366, 945, 22, 59, "Input",ExpressionUUID->"ef709293-1c98-eb4b-9a52-5afb36bdfd50"],
+Cell[12629, 390, 346, 11, 42, "Output",ExpressionUUID->"7f71681d-5cba-2845-8f7d-4ab40825b613"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13012, 406, 460, 14, 58, "Input",ExpressionUUID->"9980c817-0657-3740-8623-95dad3c978df"],
+Cell[13475, 422, 346, 11, 42, "Output",ExpressionUUID->"726bb9db-1da5-0942-aab2-24aeef1e4ce4"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13858, 438, 488, 15, 58, "Input",ExpressionUUID->"cace972b-21eb-9241-85e8-37ff1b29ec3f"],
+Cell[14349, 455, 396, 13, 42, "Output",ExpressionUUID->"d96d2d0c-f2cd-8646-9571-62b875d81a3f"],
+Cell[14748, 470, 392, 12, 42, "Output",ExpressionUUID->"13cfb378-bc46-6a48-a4d2-0e40d2e078e8"],
+Cell[15143, 484, 392, 12, 42, "Output",ExpressionUUID->"f89aa78e-4b92-8f46-a881-edd03d0c9617"],
+Cell[15538, 498, 371, 12, 42, "Output",ExpressionUUID->"7340d918-978c-ea44-bf69-0584e8292a00"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[15958, 516, 157, 2, 60, "Chapter",ExpressionUUID->"2eff1fe6-d6c5-3646-bfb4-255213b4e4cd"],
+Cell[16118, 520, 1322, 35, 59, "Input",ExpressionUUID->"609867ce-5590-ab4e-93aa-4fe5f0c7feef"],
+Cell[CellGroupData[{
+Cell[17465, 559, 4214, 110, 248, "Input",ExpressionUUID->"d7fefcf0-c88e-2948-b37c-3592e569ac0a"],
+Cell[21682, 671, 3166, 59, 445, "Output",ExpressionUUID->"fe132024-fae8-364f-947f-b83d3d94dc69"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[24897, 736, 175, 3, 60, "Chapter",ExpressionUUID->"82cb2a39-569a-dd46-855f-3be931d6171c"],
+Cell[CellGroupData[{
+Cell[25097, 743, 12199, 291, 659, "Input",ExpressionUUID->"00a53c00-5e4b-d849-81e8-f8c237140f31"],
+Cell[37299, 1036, 6351, 123, 651, "Output",ExpressionUUID->"500d599e-775d-6545-a0a2-f1dabbe4ea73"]
+}, Open  ]]
+}, Open  ]],
+Cell[43677, 1163, 116, 1, 46, "Subtitle",ExpressionUUID->"fd07b182-72e9-5847-95e3-fbaa45465a8c"]
+}
+]
+*)
+
