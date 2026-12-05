@@ -1,4 +1,7 @@
 # ModellingAndSimulation2026
+Rowan Myall, MSc Design Engineering
+06120522
+
 
 Repository for Moor Money, Moor Problems: The Financial and Ecological Characteristics of Neighbouring Grouse Shooting Estates With Opposite Approaches to Hen Harrier Population Control.
 
